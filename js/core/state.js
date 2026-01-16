@@ -1747,3 +1747,10 @@ AppState.log('CASE_VALIDATED', { id });
 AppState.log('CASE_APPROVED', { id });
 
 
+
+function toggleMenu() {
+  const menuButton = document.getElementById("menu-button");
+  const sideMenu = document.getElementById("sidebar");
+  sideMenu.classList.toggle("active");
+  menuButton.classList.toggle("active");
+}

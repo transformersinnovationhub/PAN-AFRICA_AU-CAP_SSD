@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <title>PA-AU-CAP | Programme Overview</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+      <script src="https://kit.fontawesome.com/75d8986235.js" crossorigin="anonymous"></script>
 
   <!-- CORE STYLES -->
   <link rel="stylesheet" href="css/core.css" />
@@ -15,17 +17,18 @@
 
   <!-- APP SHELL -->
   <div id="app">
-
+      <div class="naver">
+        <div class="brand">AU-CAP</div>
+      <i class="fa-solid fa-bars" id="menu-button" onclick="toggleMenu()"><a href="map.html"></a></i>
+      </div>
     <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <div class="brand">AU-CAP</div>
       <nav class="nav">
         <a href="index.html" class="active">Overview</a>
         <a href="households.html">Households</a>
-        <a href="reports.html">Reports</a>
         <a href="map.html">Map</a>
-      <a href="household.html">Household</a>
-         <a href="survey/survey.html">Survey</a>
+         <a href="survey/index.html">Survey</a>
       </nav>
     </aside>
 
@@ -33,7 +36,7 @@
     <div class="main">
 
       <!-- TOPBAR -->
-      <header class="topbar">
+      <header class="topbar" >
         <div class="page-title"><h2>Overview Dashboard</h2></div>
 
         <div class="topbar-actions">
@@ -54,7 +57,7 @@
         <div id="loader" class="loader hidden">Loading data…</div>
 
         <!-- SUMMARY CARDS -->
-        <div class="card-grid">
+        <div class="card-grid" >
           <div class="card">
             <div class="card-label">Total Households</div>
             <div class="card-value" id="statTotal">–</div>
@@ -87,19 +90,14 @@
   <div id="toast" class="toast hidden"></div>
 
   <!-- CORE SCRIPTS -->
-  <script src="js/core/state.js"></script>
+  <script src="js/core/state.js">
+  </script>
   <script src="js/core/app.js"></script>
-
-</body>
-</html>
-
-<!-- ================= CORE CSS ================= -->
-
-
-
-
-<!-- ================= CORE JS ================= -->
-<script>
+  <script>
+    
+      
+  </script>
+  <script>
 /* js/core/state.js */
 window.AppState = {
   role: localStorage.getItem('role') || 'admin',
@@ -148,5 +146,29 @@ function toast(msg) {
   setTimeout(()=>t.classList.add('hidden'), 2500);
 }
 
+
+
+
+
 renderOverview();
 </script>
+
+<script>
+  const menuButton = document.getElementsByClassName('.fa-bars')[0];
+  const sidebar = document.getElementsByClassName('.sidebar')[0];
+  menuButton.addEventListener('click', () => {
+    // sidebar.classList.toggle('active');
+    alert("Clicked");
+
+  });
+</script>
+</body>
+</html>
+
+<!-- ================= CORE CSS ================= -->
+
+
+
+
+<!-- ================= CORE JS ================= -->
+

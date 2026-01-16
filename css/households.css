@@ -1,6 +1,7 @@
 *{
     box-sizing: border-box;
 }
+
 .meta { display: flex; gap: 24px; margin-bottom: 16px; }
 .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
 .tab { padding: 8px 14px; background: var(--card); border-radius: 8px; border: none; color: var(--text); cursor: pointer; }
@@ -30,9 +31,11 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 #app{
     display: flex;
     flex-direction: row;
+    width:100vw;
 }
 .main{
     padding:1rem;
+    width: 100%;
 }
 #assessment,.tab{
     background-image: linear-gradient(220deg, #0f172a,hsl(222, 47%, 16%));
@@ -51,4 +54,9 @@ button{background:#2563eb;color:white;border:none;padding:8px 14px;border-radius
 .content{
     max-height: 84vh;
     overflow-y: scroll;
+}
+
+
+a{
+    text-decoration: underline;
 }

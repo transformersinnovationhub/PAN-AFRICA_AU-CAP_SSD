@@ -4,27 +4,35 @@
   <meta charset="UTF-8" />
   <title>PA-AU-CAP | Vulnerability Map</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+<script src="https://cdn.tailwindcss.com"></script>
+      <script src="https://kit.fontawesome.com/75d8986235.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="css/core.css" />
   <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/pages.css" />
+  
   <link rel="stylesheet" href="css/map.css" />
+  <link rel="stylesheet" href="css/pages.css" />
 </head>
 <body>
 <div id="app">
 
   <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="brand">AU-CAP</div>
-    <nav class="nav">
-      <a href="index.html">Overview</a>
-      <a href="households.html">Households</a>
-      <a href="reports.html">Reports</a>
-      <a href="map.html" class="active">Map</a>
-      <a href="household.html">Household</a>
-         <a href="survey/survey.html">Survey</a>
-    </nav>
-  </aside>
+  <div id="app">
+      <div class="naver">
+        <div class="brand">AU-CAP</div>
+      <i class="fa-solid fa-bars" id="menu-button" onclick="toggleMenu()"><a href="map.html"></a></i>
+      </div>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" style="padding-bottom: 16px;">AU-CAP</div>
+      
+      <nav class="nav">
+        <a href="index.html" class="active">Overview</a>
+        <a href="households.html">Households</a>
+        <a href="map.html">Map</a>
+         <a href="survey/index.html">Survey</a>
+      </nav>
+    </aside>
+
 
   <!-- MAIN -->
   <div class="main">

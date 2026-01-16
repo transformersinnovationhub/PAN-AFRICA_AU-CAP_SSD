@@ -1,0 +1,43 @@
+.card-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 16px;
+margin-bottom: 24px;
+}
+.card {
+background: #ffffff;
+padding: 16px;
+border-radius: 12px;
+box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.card-value {
+font-size: 1.8rem;
+font-weight: bold;
+margin-top: 6px;
+}
+
+select{
+    background-color: hsl(222, 47%, 16%);
+    backdrop-filter: blur(10px);
+    padding:10px 15px;
+    border-radius: 2px solid #f2f2f2;
+    border-radius: 5px;
+    color:#f2f2f2;
+    font-size: 1rem;
+    font-weight: 600;
+    &:hover{
+        background-color: hsl(222, 47%, 20%);
+    }
+   
+}
+option{
+    background-color: hsl(223, 46%, 16%);
+    &:hover{
+        background-color: hsl(222, 47%, 20%);
+    }
+}
+option:hover{
+        background-color: hsl(222, 47%, 20%);
+    }
+.topbar-actions select div{
+}

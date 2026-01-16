@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title> PA-AU-CAP | Household Case File</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/core.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/households.css" />
+</head>
+<body>
+
+<div id="app">
+  <!-- SIDEBAR -->
+  
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="page-title" id="caseTitle">Household Case</div>
+      <div class="topbar-actions">
+        <span id="caseStatus" class="badge"></span>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <section class="content">
+
+      <!-- META -->
+      <div class="panel meta">
+        <div><b>ID:</b> <span id="hhId"></span></div>
+        <div><b>LGA:</b> <span id="hhLga"></span></div>
+        <div><b>Priority:</b> <span id="hhPriority"></span></div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab active" data-tab="assessment">Assessment</button>
+        <button class="tab" data-tab="followup">Follow-ups</button>
+        <button class="tab" data-tab="timeline">Timeline</button>
+        <button class="tab" data-tab="actions">Actions</button>
+      </div>
+
+      <!-- TAB PANELS -->
+      <div class="tab-panel active" id="assessment">
+        <h3>Baseline Assessment <span class="lock">🔒 Locked</span></h3>
+        <table class="table">
+          <tr><th>Indicator</th><th>Score</th><th>Status</th></tr>
+          <tr><td>Wellbeing</td><td id="baseWell"></td><td><span class="pill danger">Below threshold</span></td></tr>
+          <tr><td>Resilience</td><td id="baseRes"></td><td><span class="pill warning">At risk</span></td></tr>
+          <tr><td>Agriculture</td><td id="baseAg"></td><td><span class="pill warning">At risk</span></td></tr>
+        </table>
+        <p class="hint">Baseline data cannot be modified after validation.</p>
+      </div>
+
+      <div class="tab-panel" id="followup">
+        <h3>Follow-up Round 1</h3>
+        <div class="alert info">Changes are saved automatically but require validation.</div>
+        <table class="table">
+          <tr><th>Indicator</th><th>Score</th><th>Δ Change</th></tr>
+          <tr><td>Wellbeing</td><td><input id="fWell" type="number" /></td><td id="dWell" class="delta"></td></tr>
+          <tr><td>Resilience</td><td><input id="fRes" type="number" /></td><td id="dRes" class="delta"></td></tr>
+          <tr><td>Agriculture</td><td><input id="fAg" type="number" /></td><td id="dAg" class="delta"></td></tr>
+        </table>
+        <div class="actions-row">
+          <button id="saveFollowup" class="primary">Save Follow-up</button>
+          <span class="autosave hidden" id="autosave">Saving…</span>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="timeline">
+        <h3>Case Timeline</h3>
+        <ul id="timelineList" class="timeline"></ul>
+      </div>
+
+      <div class="tab-panel" id="actions">
+        <h3>Case Actions</h3>
+        <p class="hint">Actions are enabled based on role and case state.</p>
+        <button id="validateBtn" class="secondary">Validate</button>
+        <button id="approveBtn" class="secondary" disabled>Approve</button>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/core/state.js"></script>
+<script src="js/household.js"></script>
+
+
+
+</body>
+</html>

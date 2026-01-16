@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>PA-AU-CAP | Reports</title>
+<link rel="stylesheet" href="css/core.css">
+</head>
+<body>
+<div style="display:flex">
+  <aside class="sidebar">
+    <h3>AU-CAP</h3>
+    <nav class="nav">
+      <a href="index.html">Overview</a>
+      <a href="households.html">Households</a>
+      <a href="reports.html">Reports</a>
+      <a href="map.html">Map</a>
+      <a href="household.html">Household</a>
+         <a href="survey/survey.html">Survey</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">Reports</header>
+    <section class="content">
+      <button onclick='exportCSV()'>Export CSV</button><script>function exportCSV(){let r=['id,lga,priority,status'];AppState.households.forEach(h=>r.push(`${h.id},${h.lga},${h.priority},${h.status}`));let b=new Blob([r.join('\n')]);let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='report.csv';a.click();}</script>
+    </section>
+  </div>
+</div>
+<script src="js/core/state.js"></script>
+
+<script src="js/report.js"></script>
+</body>
+</html>

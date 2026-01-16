@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PA-AU-CAP | Programme Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- CORE STYLES -->
+  <link rel="stylesheet" href="css/core.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+
+  <!-- APP SHELL -->
+  <div id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">AU-CAP</div>
+      <nav class="nav">
+        <a href="index.html" class="active">Overview</a>
+        <a href="households.html">Households</a>
+        <a href="reports.html">Reports</a>
+        <a href="map.html">Map</a>
+      <a href="household.html">Household</a>
+         <a href="survey/survey.html">Survey</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="page-title"><h2>Overview Dashboard</h2></div>
+
+        <div class="topbar-actions">
+          <select id="roleSwitcher">
+            <option value="admin"><div>Admin</div></option>
+            <div><option value="supervisor">Supervisor</option></div>
+            <div><option value="enumerator">Enumerator</option></div>
+            
+            
+          </select>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <section class="content">
+
+        <!-- LOADING SKELETON -->
+        <div id="loader" class="loader hidden">Loading data…</div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-label">Total Households</div>
+            <div class="card-value" id="statTotal">–</div>
+          </div>
+          <div class="card">
+            <div class="card-label">High Priority</div>
+            <div class="card-value danger" id="statHigh">–</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Avg Improvement</div>
+            <div class="card-value success" id="statAvg">–</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Active LGAs</div>
+            <div class="card-value" id="statLga">–</div>
+          </div>
+        </div>
+
+        <!-- ACTIVITY FEED -->
+        <div class="panel">
+          <h3>Recent Activity</h3>
+          <ul class="activity" id="activityFeed"></ul>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- CORE SCRIPTS -->
+  <script src="js/core/state.js"></script>
+  <script src="js/core/app.js"></script>
+
+</body>
+</html>
+
+<!-- ================= CORE CSS ================= -->
+
+
+
+
+<!-- ================= CORE JS ================= -->
+<script>
+/* js/core/state.js */
+window.AppState = {
+  role: localStorage.getItem('role') || 'admin',
+  households: JSON.parse(localStorage.getItem('households')) || [
+    { id: 'HH-001', lga: 'A', priority: 'High', delta: 5 },
+    { id: 'HH-002', lga: 'B', priority: 'Medium', delta: -2 },
+    { id: 'HH-003', lga: 'A', priority: 'High', delta: 3 }
+  ],
+  activity: [
+    'HH-001 validated by Supervisor',
+    'Follow-up submitted for HH-003',
+    'New household HH-004 added'
+  ]
+};
+
+/* js/core/app.js */
+const state = window.AppState;
+
+document.getElementById('roleSwitcher').value = state.role;
+document.getElementById('roleSwitcher').addEventListener('change', e => {
+  state.role = e.target.value;
+  localStorage.setItem('role', state.role);
+  toast(`Role switched to ${state.role}`);
+});
+
+function renderOverview() {
+  const hh = state.households;
+  document.getElementById('statTotal').textContent = hh.length;
+  document.getElementById('statHigh').textContent = hh.filter(h => h.priority === 'High').length;
+  document.getElementById('statAvg').textContent = (hh.reduce((a,h)=>a+h.delta,0)/hh.length).toFixed(1);
+  document.getElementById('statLga').textContent = new Set(hh.map(h=>h.lga)).size;
+
+  const feed = document.getElementById('activityFeed');
+  feed.innerHTML = '';
+  state.activity.forEach(a => {
+    const li = document.createElement('li');
+    li.textContent = a;
+    feed.appendChild(li);
+  });
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  setTimeout(()=>t.classList.add('hidden'), 2500);
+}
+
+renderOverview();
+</script>

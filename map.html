@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PA-AU-CAP | Vulnerability Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/core.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/map.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">AU-CAP</div>
+    <nav class="nav">
+      <a href="index.html">Overview</a>
+      <a href="households.html">Households</a>
+      <a href="reports.html">Reports</a>
+      <a href="map.html" class="active">Map</a>
+      <a href="household.html">Household</a>
+         <a href="survey/survey.html">Survey</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="page-title" style="">Vulnerability Density Map</div>
+      <div class="topbar-actions">
+        <select id="metric">
+          <option value="priority">Priority Density</option>
+          <option value="improvement">Improvement Trend</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <section class="content map-layout">
+
+      <!-- MAP -->
+      <div class="map-panel">
+        <svg viewBox="0 0 600 400" class="map-svg">
+          <g class="lga" data-lga="Central">
+            <path d="M50,50 L250,50 L250,200 L50,200 Z" />
+            <text x="120" y="140">Central</text>
+          </g>
+          <g class="lga" data-lga="North">
+            <path d="M300,40 L550,40 L550,180 L300,180 Z" />
+            <text x="380" y="120">North</text>
+          </g>
+          <g class="lga" data-lga="South">
+            <path d="M200,230 L450,230 L450,360 L200,360 Z" />
+            <text x="300" y="310">South</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- SIDE PANEL -->
+      <div class="side-panel" id="infoPanel">
+        <h3>Select an LGA</h3>
+        <p class="muted">Click on a region to view summary.</p>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<script src="js/core/state.js"></script>
+<script>
+const state = window.AppState;
+const metricSelect = document.getElementById('metric');
+const panel = document.getElementById('infoPanel');
+const lgas = document.querySelectorAll('.lga');
+
+function computeStats(lga) {
+  const hh = state.households.filter(h => h.lga === lga);
+  const total = hh.length;
+  const high = hh.filter(h => h.priority === 'High').length;
+  const avgDelta = total ? Math.round(hh.reduce((a,b)=>a+b.delta,0)/total) : 0;
+  return { total, high, avgDelta };
+}
+
+function colorize() {
+  lgas.forEach(lgaEl => {
+    const lga = lgaEl.dataset.lga;
+    const { total, high, avgDelta } = computeStats(lga);
+    let intensity = metricSelect.value === 'priority' ? high/Math.max(total,1) : avgDelta/10;
+    intensity = Math.min(Math.max(intensity,0),1);
+    lgaEl.style.setProperty('--fill', `rgba(239,68,68,${0.2 + intensity*0.6})`);
+  });
+}
+
+metricSelect.onchange = colorize;
+
+lgas.forEach(el => {
+  el.onclick = () => {
+    const lga = el.dataset.lga;
+    const stats = computeStats(lga);
+    panel.innerHTML = `
+      <h3>${lga} LGA</h3>
+      <div class="stat">Households: <b>${stats.total}</b></div>
+      <div class="stat">High Priority: <b>${stats.high}</b></div>
+      <div class="stat">Avg Change: <b>${stats.avgDelta}</b></div>
+      <a href="households.html?lga=${lga}" class="link">View households →</a>
+    `;
+    lgas.forEach(x => x.classList.remove('active'));
+    el.classList.add('active');
+  };
+});
+
+colorize();
+</script>
+
+</body>
+</html>

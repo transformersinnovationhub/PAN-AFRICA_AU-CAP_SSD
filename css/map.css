@@ -1,0 +1,31 @@
+.map-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.map-panel { background: var(--card); border-radius: 16px; padding: 12px; }
+.map-svg { width: 100%; height: auto; }
+.lga path { fill: var(--fill, rgba(239,68,68,0.2)); stroke: var(--border); cursor: pointer; transition: fill 0.3s; }
+.lga.active path { stroke-width: 3; }
+.lga text { pointer-events: none; fill: var(--text); font-size: 14px; }
+.side-panel { background: var(--card); border-radius: 16px; padding: 16px; }
+.stat { margin-bottom: 8px; }
+.muted { color: var(--muted); }
+.link { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+
+.map-layout div{
+    background-image: linear-gradient(220deg, #0f172a,hsl(222, 47%, 16%));
+    padding: 15px;
+    border: 1px solid hsl(222, 47%, 31%);
+}
+.page-title{
+    padding-bottom: 15px;
+}
+
+.sidebar{
+    /* float: left; */
+}
+#app{
+    display: flex;
+    flex-direction: row;
+}
+.main{
+    padding:1rem;
+}

@@ -1,0 +1,11 @@
+
+body{margin:0;background:#0f172a;color:#e5e7eb;font-family:system-ui}
+.sidebar{width:220px;background:#020617;min-height:100vh;padding:16px}
+.nav a{display:block;padding:10px;color:#e5e7eb;text-decoration:none}
+.nav a.active{background:#1f2933}
+.main{flex:1}
+.topbar{padding:12px;border-bottom:1px solid #1f2933}
+.content{padding:16px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:8px;border-bottom:1px solid #1f2933}
+.badge{padding:4px 8px;border-radius:999px}

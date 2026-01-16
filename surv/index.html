@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AU-CAP Household Survey</title>
+  <link rel="stylesheet" href="css/survey.css" />
+  <link rel="stylesheet" href="css/badges.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/tables.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+</head>
+<body>
+
+<div class="app">
+    <select id="roleSwitcher">
+  <option value="enumerator">Enumerator</option>
+  <option value="supervisor">Supervisor</option>
+  <option value="admin">Admin</option>
+</select>
+
+  <!-- STEPPER -->
+  <div class="stepper">
+    <div class="step active">1<br><span>Household</span></div>
+    <div class="arrow">→</div>
+    <div class="step">2<br><span>Services</span></div>
+    <div class="arrow">→</div>
+    <div class="step">3<br><span>Livelihood</span></div>
+    <div class="arrow">→</div>
+    <div class="step">4<br><span>Members</span></div>
+    <div class="arrow">→</div>
+    <div class="step">5<br><span>Review</span></div>
+  </div>
+
+  <!-- SCREENS -->
+
+  <!-- 1 -->
+  <section class="screen active">
+    <h2>Household Profile</h2>
+    <div class="card grid">
+      <label>Household ID <input id="hh_id" /></label>
+      <label>LGA
+        <select id="lga">
+          <option>Central</option><option>North</option>
+          <option>South</option><option>East</option><option>West</option>
+        </select>
+      </label>
+      <label>Household Size <input type="number" id="hh_size" /></label>
+      <label class="check">
+        <input type="checkbox" id="female_head" /> Female-headed household
+      </label>
+    </div>
+    <button onclick="next()">Next</button>
+  </section>
+
+  <!-- 2 -->
+  <section class="screen">
+    <h2>Housing & Basic Services</h2>
+    <div class="card grid">
+      <label>Water Source
+        <select id="water">
+          <option>Piped</option><option>Well</option>
+          <option>Borehole</option><option>Surface</option>
+        </select>
+      </label>
+      <label>Sanitation
+        <select id="sanitation">
+          <option>Improved</option><option>Shared</option><option>None</option>
+        </select>
+      </label>
+      <label>Electricity
+        <select id="power">
+          <option>Grid</option><option>Solar</option>
+          <option>Generator</option><option>None</option>
+        </select>
+      </label>
+    </div>
+    <div class="nav">
+      <button onclick="prev()">Back</button>
+      <button onclick="next()">Next</button>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="screen">
+    <h2>Livelihood & Income</h2>
+    <div class="card grid">
+      <label>Main Livelihood
+        <select id="livelihood">
+          <option>Agriculture</option><option>Trade</option>
+          <option>Labour</option><option>Salary</option><option>None</option>
+        </select>
+      </label>
+      <label>Income Stability
+        <select id="income">
+          <option>Stable</option><option>Seasonal</option><option>None</option>
+        </select>
+      </label>
+    </div>
+    <div class="nav">
+      <button onclick="prev()">Back</button>
+      <button onclick="next()">Next</button>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="screen">
+    <h2>Household Members</h2>
+
+    <div class="card grid">
+      <input id="m_name" placeholder="Name" />
+      <input id="m_age" type="number" placeholder="Age" />
+      <select id="m_sex"><option>Male</option><option>Female</option></select>
+      <select id="m_edu">
+        <option>No formal</option><option>Primary</option>
+        <option>Secondary</option><option>Tertiary</option>
+      </select>
+      <select id="m_emp">
+        <option>Employed</option><option>Unemployed</option>
+        <option>Student</option><option>Dependent</option>
+      </select>
+    </div>
+
+    <button onclick="addMember()">+ Add Member</button>
+
+    <div id="members" class="list"></div>
+
+    <div class="nav">
+      <button onclick="prev()">Back</button>
+      <button onclick="next()">Next</button>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="screen">
+    <h2>Review & Submit</h2>
+    <div class="card" id="review"></div>
+    <div class="nav">
+      <button onclick="prev()">Back</button>
+      <button class="primary" onclick="submitSurvey()">Submit Survey</button>
+    </div>
+  </section>
+
+</div>
+
+
+<script src="js/admin.ui.js"></script>
+<script src="js/admin.weights.store.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.role.js"></script>
+<script src="js/review.dashboard.js"></script>
+<script src="js/survey.js">
+    roleSwitcher.onchange = e => setRole(e.target.value);
+    function validateWeights(w) {
+  const sum = Object.values(w).reduce((a,b)=>a+b,0);
+  return Math.abs(sum - 1) < 0.001;
+}
+
+</script>
+<script src="js/survey.logic.js"></script>
+<script src="js/survey.review.js"></script>
+<script src="js/survey.schema.js"></script>
+<script src="js/survey.scoring.js"></script>
+<script src="js/survey.state.js"></script>
+<script src="js/survey.state.js"></script>
+<script src="js/survey.submit.js"></script>
+<script src="js/survey.weights.js"></script>
+</body>
+</html>
